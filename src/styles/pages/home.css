@@ -1,0 +1,27 @@
+/* HomeView: on a phone the shelves come first, then the hero and the best sellers, as v2 orders them. */
+
+@media (max-width: 899px) {
+  .home {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home > .sec-cats {
+    order: -3;
+    margin-top: 14px;
+  }
+
+  .home > .sec-cats .sec-head {
+    display: none;
+  }
+
+  .home > .hero,
+  .home > .dots {
+    order: -2;
+  }
+
+  .home > .sec-best {
+    order: -1;
+    margin-top: 30px;
+  }
+}

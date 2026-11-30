@@ -1,0 +1,233 @@
+/* CartPanel: the cart in a white panel from the right, in v2's look: where to collect, the lines with their steppers, the total, the till to pay and Checkout. Text 15 to 17px; steppers and buttons 48px. */
+
+.cart-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+}
+
+.cart-panel .scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 16, 13, 0.45);
+}
+
+.cart-panel .panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(460px, 100%);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.2);
+}
+
+.cart-panel .dh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 14px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-panel .dh h2 {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  font-variation-settings:
+    "opsz" 72,
+    "SOFT" 30;
+}
+
+.cart-panel .x {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.cart-panel .dstop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: var(--mint-2);
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.cart-panel .dstop .ico {
+  color: var(--ok);
+}
+
+.cart-panel .dstop b {
+  color: var(--ink);
+}
+
+.cart-panel .citems {
+  flex: 1;
+  margin: 0;
+  padding: 4px 22px;
+  overflow: auto;
+  list-style: none;
+}
+
+.cart-panel .citems li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-panel .citems img,
+.cart-panel .cimg-none {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--well);
+  object-fit: cover;
+}
+
+.cart-panel .citems img.is-pictogram {
+  padding: 10px;
+  object-fit: contain;
+}
+
+.cart-panel .cimg-none {
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+}
+
+.cart-panel .cn {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cart-panel .cq {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.cart-panel .cp {
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-panel .cw {
+  color: var(--sale);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+/* "Remove": words whose tap area is larger than they are. */
+.cart-panel .cremove {
+  position: relative;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cart-panel .cremove::before {
+  content: "";
+  position: absolute;
+  inset: -14px -10px;
+}
+
+.cart-panel .qty {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cart-panel .qty button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.cart-panel .qty button:hover {
+  border-color: var(--pine);
+}
+
+.cart-panel .qty .ico {
+  width: 18px;
+  height: 18px;
+}
+
+.cart-panel .qn {
+  min-width: 24px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cart-panel .cempty {
+  flex: 1;
+  padding: 28px 22px;
+  color: var(--ink-2);
+}
+
+.cart-panel .dfoot {
+  display: grid;
+  gap: 12px;
+  padding: 16px 22px calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+.cart-panel .tot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+.cart-panel .tot b {
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-panel .paybox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.cart-panel .paybox .mpesa {
+  flex: none;
+  margin-top: 1px;
+}
+
+.cart-panel .paybox b {
+  color: var(--ink);
+}
+
+.cart-panel .wide {
+  width: 100%;
+}

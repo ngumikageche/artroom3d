@@ -1,0 +1,163 @@
+/* EmptyState and CategoryChips: what a page says when it has nothing to show, and the shop's shelves as v2's chips. */
+
+.empty-state,
+.account-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #ffffff;
+  text-align: center;
+}
+
+.es-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--mint-2);
+  color: var(--pine);
+}
+
+.es-mark .ico {
+  width: 28px;
+  height: 28px;
+}
+
+.empty-state h2 {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.empty-state p,
+.account-card p {
+  max-width: 560px;
+  color: var(--ink-2);
+}
+
+.es-ask {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.empty-state .es-ask {
+  color: var(--ink);
+}
+
+.es-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* CategoryChips */
+
+.shelf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shelf-chips .chip.on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.shelf-chips .chip.is-hot:not(.on) {
+  color: var(--sale);
+}
+
+@media (max-width: 899px) {
+  .empty-state,
+  .account-card {
+    padding: 28px 18px;
+  }
+
+  .empty-state h2 {
+    font-size: 25px;
+  }
+
+  .shelf-chips {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .shelf-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shelf-chips .chip {
+    flex: none;
+  }
+}
+
+/* SearchMissPanel: a search that found nothing. Type stays at 16px and up, every button 48px. */
+
+.miss-panel h2 {
+  max-width: 640px;
+  overflow-wrap: anywhere;
+}
+
+.miss-panel p {
+  font-size: var(--fs-body);
+}
+
+.miss-hours {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.miss-acts {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 14px;
+}
+
+.miss-acts .btn {
+  min-height: var(--tap);
+  height: auto;
+  padding-block: 10px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.miss-num {
+  display: block;
+  white-space: nowrap;
+}
+
+.miss-saved {
+  margin-top: 6px;
+  color: var(--pine);
+  font-weight: 700;
+}
+
+.miss-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 12px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

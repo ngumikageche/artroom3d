@@ -1,0 +1,137 @@
+/* MenuDrawer: the full list of shelves in a white panel from the left, in v2's look (round pictures, the pages about the pharmacies under them). Rows 56px and more, text 16px. */
+
+.menu-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+}
+
+.md-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 16, 13, 0.45);
+}
+
+.md-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 90%);
+  overflow-y: auto;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 20px 0 50px rgba(0, 0, 0, 0.2);
+}
+
+.md-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 14px 22px;
+  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.md-head h2 {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  font-variation-settings:
+    "opsz" 72,
+    "SOFT" 30;
+}
+
+.md-x {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.md-cats,
+.md-links {
+  margin: 0;
+  padding: 8px 10px;
+  list-style: none;
+}
+
+.md-cats a,
+.md-links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.md-cats a:hover,
+.md-links a:hover {
+  background: var(--paper);
+}
+
+.md-ring {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--well);
+  color: var(--pine);
+}
+
+.md-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.md-ring.is-all {
+  background: var(--mint-2);
+}
+
+.md-ring.is-hot {
+  background: var(--sale);
+}
+
+.md-hot {
+  color: var(--sale);
+}
+
+.md-links {
+  border-top: 1px solid var(--line);
+}
+
+.md-links .ico {
+  width: 22px;
+  height: 22px;
+  color: var(--pine);
+}
+
+.md-call {
+  margin: 8px 22px 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.md-call a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink);
+  font-weight: 700;
+}

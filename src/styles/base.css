@@ -1,0 +1,427 @@
+/*
+ * The page's ground rules, from design v2: reset, the page container, icons,
+ * the M-PESA chip, buttons, section headings, the skip link, focus and
+ * reduced motion. Components build on these and never restate them.
+ *
+ * Type follows the owner's request on top of v2's look: running text in
+ * Plus Jakarta Sans at 17px (16px on phones), weight 500, line-height 1.6;
+ * nothing a customer must read under 14px; small capitals at 13px or more,
+ * spaced out; Fraunces only at heading sizes.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 var(--fs-body) / var(--lh-body) var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.02em;
+}
+
+/* Focus: one ring everywhere, in the colour the nearest ground asks for (--focus-ring). */
+:focus-visible {
+  outline: 3px solid var(--focus-ring, #1d4ed8);
+  outline-offset: 2px;
+}
+
+/* The Layout's "Skip to the page" link: above the top edge until it has focus. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  z-index: 200;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* The page container: 1440px wide with v2's 64px sides, 32px on tablets, 16px on phones. */
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Words that must stay on one line, such as M-Pesa and a phone number. */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* An icon drawn by Icon: stroked lines on a 24px grid, in the colour of the text around it. */
+.ico {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* The M-PESA chip, as v2 draws M-Pesa's own mark: green capitals, a red hyphen, on white. */
+.mpesa {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1f7a2b;
+  box-shadow: inset 0 0 0 1px rgba(46, 154, 58, 0.25);
+  font: 800 14px/1 var(--sans);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.mpesa i {
+  margin: 0 1px;
+  color: #c21e17;
+  font-style: normal;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: var(--tap);
+  max-width: 100%;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: var(--fs-button);
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform var(--t) var(--ease),
+    background var(--t),
+    color var(--t),
+    box-shadow var(--t);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn .ico {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-pine {
+  background: var(--pine);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -12px rgba(12, 90, 70, 0.8);
+}
+
+.btn-pine:hover {
+  background: var(--pine-2);
+}
+
+.btn-white {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+.btn-white:hover {
+  box-shadow: var(--shadow-2);
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.btn-line:hover {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1.5px var(--pine);
+}
+
+/* Ghost: a quiet text button, for the third choice beside a primary and a secondary. */
+.btn-ghost {
+  background: transparent;
+  color: var(--pine);
+}
+
+.btn-ghost:hover {
+  background: var(--mint-2);
+}
+
+/* WhatsApp's own green, with dark words on it (7.9:1). */
+.btn-wa {
+  background: var(--wa);
+  color: #032a15;
+}
+
+.btn-wa:hover {
+  background: #2fe070;
+}
+
+.btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* v2's chip: a short link in a white pill, 48px tall (the skin types, the shop's shelves). */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: var(--fs-button);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--pine);
+  color: var(--pine);
+}
+
+.chip.on {
+  border-color: transparent;
+  background: var(--mint);
+  color: var(--pine);
+}
+
+/* Section scaffolding: a section's head, its small capitals, its title and the line under it. */
+
+.sec {
+  margin-top: var(--sec-gap);
+}
+
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.sec-head .right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--eyebrow);
+  font: 800 var(--fs-caps) / 1.2 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sec-title {
+  font-family: var(--display);
+  font-size: var(--fs-h2);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  font-variation-settings:
+    "opsz" 96,
+    "SOFT" 40;
+}
+
+.lead {
+  max-width: 660px;
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  color: var(--pine);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: gap 0.2s;
+}
+
+.more:hover {
+  gap: 10px;
+}
+
+.more .ico {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 480px) {
+  /* A long label wraps inside the button rather than pushing the page sideways. */
+  .btn {
+    padding: 8px 20px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 1199px) {
+  .wrap {
+    padding: 0 32px;
+  }
+}
+
+@media (max-width: 899px) {
+  .wrap {
+    padding: 0 16px;
+  }
+
+  .sec-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-bottom: 12px;
+  }
+
+  .sec-head .lead {
+    display: none;
+  }
+
+  .sec-head .right {
+    display: contents;
+  }
+}
+
+/* Motion: everything that moves stands still for anyone who asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Colour Journal swatches: a list of colour codes in a post (catalog.mjs swatchesOf). */
+.swatches { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 24px; }
+.swatches figure { margin: 0; width: 96px; }
+.swatches span { display: block; height: 64px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
+.swatches figcaption { margin-top: 6px; font-size: var(--fs-small); color: var(--ink-2); }
+@media (max-width: 600px) { .swatches figure { width: calc((100% - 24px) / 3); } }
+
+/* Home: the studio and the collections below it. */
+.studio-hero { background: #1a120c; }
+.studio-poster {
+  min-height: min(70svh, 640px); display: grid; place-content: center; justify-items: center; gap: 8px;
+  padding: 48px 16px; text-align: center; color: var(--on-dark);
+  background: radial-gradient(60% 70% at 50% 20%, #5a3a22 0%, #1a120c 75%);
+}
+.studio-poster h1 { margin: 0; font-family: var(--display); font-size: clamp(2rem, 6vw, 3.4rem); color: #fff; }
+.studio-poster p { margin: 0 0 8px; max-width: 40ch; }
+.studio-poster .eyebrow { color: var(--glow); }
+.collections { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.collections a { display: block; color: inherit; text-decoration: none; }
+.collections .ph { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; background: var(--well); }
+.collections .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--t) var(--ease); }
+.collections a:hover .ph img { transform: scale(1.03); }
+.collection-name { display: block; margin-top: 10px; font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
+.collection-count { display: block; color: var(--ink-2); font-size: var(--fs-small); }
+@media (prefers-reduced-motion: reduce) { .collections .ph img { transition: none; } }

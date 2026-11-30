@@ -1,0 +1,225 @@
+/* Cart: where to collect and the lines on the left, the total and the till on the right; one column on a phone. */
+
+.cart-in,
+.co-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: start;
+  gap: 24px;
+}
+
+.cart-main {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cart-lines {
+  margin: 0;
+  padding: 6px 26px;
+  list-style: none;
+}
+
+.cart-lines li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto auto 48px;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+}
+
+.cart-lines li + li {
+  border-top: 1px solid var(--line);
+}
+
+.cl-img {
+  overflow: hidden;
+  width: 88px;
+  height: 88px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--well);
+}
+
+.cl-img img {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.cl-img.is-pictogram img {
+  padding: 12px;
+}
+
+.cl-main {
+  min-width: 0;
+}
+
+.cl-name {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cl-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cl-words {
+  margin-top: 2px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cl-unit {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.cl-main .pc-stock {
+  margin-top: 4px;
+}
+
+/* "Collect from Juja": the other pharmacy has what this one does not. A full 48px tall tap, with the words
+   where the note's words begin. */
+
+/* The arrow follows the last word, so a narrow phone breaks the words and not the arrow away from them. */
+
+/* How many and the total keep their own columns of the line here; a phone makes them one row (below). */
+.cl-buy {
+  display: contents;
+}
+
+.cl-total {
+  min-width: 100px;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cl-remove {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--ink-2);
+}
+
+.cl-remove:hover {
+  background: var(--paper);
+  color: var(--sale);
+}
+
+.cart-sum {
+  position: sticky;
+  top: 104px;
+}
+
+.cs-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cs-total small {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.cs-total b {
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-pay {
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.cs-pay b {
+  color: var(--ink);
+}
+
+.cs-go {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 18px;
+  font-size: 17px;
+}
+
+.cart-sum .more {
+  margin-top: 6px;
+}
+
+@media (max-width: 1199px) {
+  .cart-in,
+  .co-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cart-sum {
+    position: static;
+  }
+}
+
+@media (max-width: 899px) {
+  .cart-lines {
+    padding: 4px 18px;
+  }
+
+  /* A phone: the picture beside the name, with how many and the total under the name. They share one row,
+     and on a phone too narrow for both (the stepper alone is 140px) the total moves under the stepper rather
+     than over it. */
+  .cart-lines li {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "img main remove"
+      "img buy buy";
+    gap: 10px 12px;
+  }
+
+  .cl-img {
+    grid-area: img;
+    align-self: start;
+    width: 72px;
+    height: 72px;
+  }
+
+  .cl-main {
+    grid-area: main;
+  }
+
+  .cl-buy {
+    display: flex;
+    grid-area: buy;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+  }
+
+  .cl-total {
+    min-width: 0;
+    margin-left: auto;
+  }
+
+  .cl-remove {
+    grid-area: remove;
+    align-self: start;
+    margin: -6px -8px 0 0;
+  }
+}

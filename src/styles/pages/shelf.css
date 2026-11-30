@@ -1,0 +1,32 @@
+/* ShelfView (the shop, a search, the offers, a category): the chips, the count with where the customer collects, and five cards across. */
+
+.shelf-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 24px 0 18px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.shelf-collect {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shelf-collect .ico {
+  width: 18px;
+  height: 18px;
+  color: var(--ok);
+}
+
+.shelf-collect b {
+  color: var(--ink);
+}
+
+.shelf-page .empty-state {
+  margin-top: 28px;
+}

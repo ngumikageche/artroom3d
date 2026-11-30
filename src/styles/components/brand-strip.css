@@ -1,0 +1,91 @@
+/* BrandStrip: v2's quiet row of brand names between two rules. The names are links, so they read at 7:1 (v2's #97A29D grey reads 2.6:1). */
+
+.brands {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.brands h2 {
+  color: var(--ink-3);
+  font-size: var(--fs-caps);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 0;
+}
+
+.brand-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--ink-3);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.brand-row a:hover {
+  color: var(--ink);
+}
+
+.brand-row .serif {
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand-row .caps {
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.brand-row .lite {
+  font-weight: 500;
+}
+
+@media (max-width: 1199px) {
+  .brand-row {
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+
+  .brand-row::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .brands {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 18px 0 10px;
+  }
+
+  .brand-row {
+    width: 100%;
+    gap: 26px;
+  }
+
+  .brand-row a {
+    font-size: 18px;
+  }
+}

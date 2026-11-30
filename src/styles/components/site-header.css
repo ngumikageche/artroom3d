@@ -1,0 +1,299 @@
+/*
+ * SiteHeader and SearchForm: v2's white header (logo, search, Account, cart),
+ * sticky on a laptop; on a phone the search row under it stays on screen instead.
+ * Larger than v2 for the owner's request: text 14 to 17px, the search 54px tall, and every
+ * control a tap area of 48px or more (the search button's reaches the box's edges).
+ */
+
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow var(--t);
+}
+
+/* Once the page has scrolled, the header floats on a soft shadow (set by SiteHeader). */
+:root[data-scrolled] .hdr {
+  box-shadow: 0 10px 24px -18px rgba(16, 38, 31, 0.45);
+}
+
+:root[data-scrolled] .msearch {
+  box-shadow: 0 10px 24px -18px rgba(16, 38, 31, 0.45);
+}
+
+.hdr .wrap {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 84px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.logo-img {
+  width: auto;
+  height: 52px;
+}
+
+/* The search box (also inside .msearch on a phone). */
+
+.search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  max-width: 640px;
+  height: 56px;
+  padding: 0 4px 0 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+
+.search:focus-within {
+  border-color: var(--pine);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(12, 90, 70, 0.12);
+}
+
+.search > .ico {
+  color: var(--ink-3);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 var(--fs-body) var(--sans);
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+/* The search box's ring shows the focus; the input itself needs none. */
+.search input:focus-visible {
+  outline: none;
+}
+
+.search .go {
+  position: relative;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--pine);
+  color: #ffffff;
+  font-size: var(--fs-button);
+  font-weight: 700;
+}
+
+.search .go::before {
+  content: "";
+  position: absolute;
+  inset: -4px -4px -4px 0;
+}
+
+.search .go:hover {
+  background: var(--pine-2);
+}
+
+.search .cam {
+  display: none;
+}
+
+/* Collect from: the pharmacy the order will wait at, chosen here or at checkout. */
+
+/* Account and the cart. */
+
+.hdr-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.act {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.act:hover {
+  background: var(--paper);
+}
+
+.act .ico {
+  width: 26px;
+  height: 26px;
+}
+
+.act span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.act small {
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+}
+
+.act strong {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cart-count {
+  position: absolute;
+  top: -2px;
+  left: 22px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sale);
+  color: #ffffff;
+  font: 800 var(--fs-small) / 24px var(--sans);
+  text-align: center;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* A phone's search row, under the header. */
+
+.msearch {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .hdr .wrap {
+    gap: 20px;
+  }
+
+  .act span {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .hdr {
+    position: relative;
+    border-bottom: 0;
+  }
+
+  .hdr .wrap {
+    gap: 6px;
+    height: 64px;
+  }
+
+  .hdr .search {
+    display: none;
+  }
+
+  .menu-btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-left: -10px;
+    border-radius: 12px;
+  }
+
+  .menu-btn .ico {
+    width: 26px;
+    height: 26px;
+  }
+
+  .logo-img {
+    height: 40px;
+  }
+
+  .logo {
+    padding: 4px 0;
+  }
+
+  .act {
+    padding: 8px;
+  }
+
+  .cart-count {
+    top: -2px;
+    left: 20px;
+  }
+
+  .msearch {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: block;
+    padding: 0 16px 10px;
+    border-bottom: 1px solid var(--line);
+    background: #ffffff;
+  }
+
+  .msearch .search {
+    max-width: none;
+    height: 56px;
+    padding-right: 4px;
+  }
+
+  .msearch .search input {
+    padding: 0 10px;
+    font-size: 16px;
+  }
+
+  .msearch .cam {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    gap: 6px;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--mint-2);
+    color: var(--pine);
+    font-size: var(--fs-small);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .msearch .cam::before {
+    content: "";
+    position: absolute;
+    inset: -2px -4px -2px 0;
+  }
+
+  .msearch .cam .ico {
+    width: 18px;
+    height: 18px;
+  }
+
+}

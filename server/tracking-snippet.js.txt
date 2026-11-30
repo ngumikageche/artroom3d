@@ -1,0 +1,500 @@
+// RegEx Analytics tracking snippet, version 3.
+//
+// This is RegEx's own snippet, copied from backend/app/services/tracking_snippet.py
+// (_TEMPLATE) with nothing changed but this comment. It is kept as a file of its
+// own, and not rewritten into the app, for two reasons: RegEx's reports are
+// written against exactly how this code reports, and the dashboard's "Test
+// integration" check reads the home page's HTML looking for this text (the
+// tracking id, "/api/track", "rx_session" and the version line below).
+//
+// server/tracking.mjs fills in the __PLACEHOLDERS__ and writes the result into
+// every page as an inert block; src/lib/analytics.js starts it once the visitor
+// has allowed statistics. When RegEx raises its version, replace the body below
+// with the new template.
+(function() {
+  if (window.RegExAnalytics && window.RegExAnalytics.version) return;
+
+  var TRACKING_ID = __TRACKING_ID__;
+  var TENANT_KEY = __TENANT_KEY__;
+  var API_ENDPOINT = __API_ENDPOINT__;
+  var VERSION = __VERSION__;
+  var SITE_HOSTS = __SITE_HOSTS__;
+  var SESSION_MS = 30 * 60 * 1000;
+  var VISITOR_MS = 365 * 24 * 60 * 60 * 1000;
+  var TAXONOMY = {
+    funnel_stages: __FUNNEL_STAGES__,
+    conversion_events: __CONVERSION_EVENTS__,
+    recommended_categories: ['navigation', 'engagement', 'commerce', 'lead', 'conversion']
+  };
+
+  // Not a person, or not this site: a script driving the browser, a crawler
+  // rendering the page, a developer's own machine. None of it is reported.
+  function isTrackable() {
+    try {
+      // The owner's own browser, a developer's, a tester's: open any page of
+      // the site once with ?rx_optout=1 and this browser is never counted
+      // again; ?rx_optout=0 undoes it.
+      var choice = /[?&]rx_optout=([01])(?:&|$)/.exec(window.location.search || '');
+      if (choice) {
+        try {
+          if (choice[1] === '1') window.localStorage.setItem('rx_optout', '1');
+          else window.localStorage.removeItem('rx_optout');
+        } catch (e) {}
+      }
+      try { if (window.localStorage.getItem('rx_optout') === '1') return false; } catch (e) {}
+      if (navigator.webdriver) return false;
+      var ua = navigator.userAgent || '';
+      if (/googlebot|googleother|google-inspectiontool|adsbot|mediapartners|bingbot|bingpreview|yandexbot|baiduspider|duckduckbot|applebot|amazonbot|petalbot|bytespider|ahrefs|semrush|mj12bot|dotbot|gptbot|oai-searchbot|chatgpt-user|claudebot|perplexitybot|facebookexternalhit|headlesschrome|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|pingdom/i.test(ua)) return false;
+      var host = location.hostname || '';
+      if (location.protocol === 'file:') return false;
+      if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '0.0.0.0') return false;
+      if (/\.(local|localhost|test)$/.test(host)) return false;
+      if (/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)) return false;
+      // A copy of this snippet on a preview build or somebody else's domain
+      // is not this site's traffic. The collector refuses those hits too.
+      if (SITE_HOSTS.length) {
+        var bare = host.replace(/^www\./, '');
+        var known = false;
+        for (var i = 0; i < SITE_HOSTS.length; i++) {
+          if (bare === SITE_HOSTS[i] || bare.slice(-(SITE_HOSTS[i].length + 1)) === '.' + SITE_HOSTS[i]) known = true;
+        }
+        if (!known) return false;
+      }
+    } catch (e) {}
+    return true;
+  }
+
+  var enabled = isTrackable();
+
+  // Storage that is blocked (private windows, strict settings) throws. The ids
+  // then live for the page instead of taking the whole snippet down with them.
+  var memory = {};
+  function read(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : (memory[key] || null);
+    } catch (e) {
+      return memory[key] || null;
+    }
+  }
+  function write(key, value) {
+    memory[key] = value;
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function newId() {
+    return 'rx_' + Math.random().toString(36).slice(2, 11) + Date.now().toString(36);
+  }
+
+  function getUTM() {
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return {}; }
+    return {
+      utm_source: params.get('utm_source'),
+      utm_medium: params.get('utm_medium'),
+      utm_campaign: params.get('utm_campaign'),
+      utm_term: params.get('utm_term'),
+      utm_content: params.get('utm_content')
+    };
+  }
+
+  // The session: kept alive by activity, ended by half an hour without any.
+  // It remembers how the visit arrived, so an order placed five pages later
+  // can still say which campaign it came from.
+  function session(touch) {
+    var now = Date.now();
+    var data = read('rx_session');
+    if (!data || !data.id || !(data.expires > now)) {
+      var utm = getUTM();
+      data = {
+        id: newId(),
+        pages: 0,
+        landing: window.location.href,
+        referrer: document.referrer || null,
+        utm_source: utm.utm_source || null,
+        utm_medium: utm.utm_medium || null,
+        utm_campaign: utm.utm_campaign || null,
+        utm_term: utm.utm_term || null,
+        utm_content: utm.utm_content || null
+      };
+      touch = true;
+    }
+    if (touch) {
+      data.expires = now + SESSION_MS;
+      write('rx_session', data);
+    }
+    return data;
+  }
+  function visitorId() {
+    var now = Date.now();
+    var data = read('rx_visitor');
+    var id = (data && data.id && data.expires > now) ? data.id : newId();
+    write('rx_visitor', { id: id, expires: now + VISITOR_MS });
+    return id;
+  }
+
+  var visitor = enabled ? visitorId() : null;
+  var page = null;      // the page view currently open
+  var lastUrl = null;   // the page before it, which is this one's referrer
+  var routeTimer = null;
+
+  // Sent as plain text. A JSON content type makes the browser ask permission
+  // first (a CORS preflight), and a page that is closing does not wait for the
+  // answer — which is when the exit beacon is sent. The collector reads the
+  // body as JSON whatever it is labelled.
+  function send(endpoint, payload) {
+    if (!enabled) return;
+    var body = JSON.stringify(payload);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(endpoint, body)) return;
+    } catch (e) {}
+    try {
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: body,
+        keepalive: true
+      }).catch(function() {});
+    } catch (e) {}
+  }
+
+  function basePayload() {
+    var current = session(true);
+    var utm = getUTM();
+    return {
+      tracking_id: TRACKING_ID,
+      tenant_key: TENANT_KEY,
+      session_id: current.id,
+      visitor_id: visitor,
+      page_url: page ? page.url : window.location.href,
+      page_title: document.title,
+      referrer: page ? page.referrer : (document.referrer || null),
+      utm_source: utm.utm_source,
+      utm_medium: utm.utm_medium,
+      utm_campaign: utm.utm_campaign,
+      utm_term: utm.utm_term,
+      utm_content: utm.utm_content,
+      snippet_version: VERSION
+    };
+  }
+
+  function mergeExtra(currentExtra, nextExtra) {
+    var base = currentExtra && typeof currentExtra === 'object' ? currentExtra : {};
+    var extra = nextExtra && typeof nextExtra === 'object' ? nextExtra : {};
+    var merged = {};
+    Object.keys(base).forEach(function(key) { merged[key] = base[key]; });
+    Object.keys(extra).forEach(function(key) { merged[key] = extra[key]; });
+    return merged;
+  }
+
+  // What the page view saw before it ended: how long, how far down, and
+  // whether the visit was this one page and nothing else.
+  function visibleSeconds() {
+    // Up to the moment the visitor moved on, where that is known: the report
+    // for a page is sent a little after the address changes.
+    var until = page.leftAt || Date.now();
+    var ms = page.visibleMs + (page.visibleSince === null ? 0 : Math.max(until - page.visibleSince, 0));
+    return Math.round(ms / 1000);
+  }
+
+  function reportPage(isExit) {
+    if (!enabled || !page) return;
+    var seconds = visibleSeconds();
+    send(API_ENDPOINT + '/update', {
+      tracking_id: TRACKING_ID,
+      tenant_key: TENANT_KEY,
+      session_id: page.sessionId,
+      visitor_id: visitor,
+      page_url: page.url,
+      time_on_page: seconds,
+      scroll_depth: page.maxScroll,
+      is_bounce: page.firstOfSession && !page.interacted && !page.leftForAnotherPage && seconds < 30,
+      is_exit: !!isExit
+    });
+  }
+
+  function trackPageview() {
+    if (!enabled) return;
+    // The site's own code may also report a page view on a route change.
+    if (page && page.path === window.location.pathname && page.key === window.location.pathname + window.location.search) return;
+    var current = session(true);
+    current.pages = (current.pages || 0) + 1;
+    write('rx_session', current);
+    page = {
+      url: window.location.href,
+      path: window.location.pathname,
+      key: window.location.pathname + window.location.search,
+      referrer: lastUrl || document.referrer || null,
+      sessionId: current.id,
+      firstOfSession: current.pages === 1,
+      // Time counts only while the page is showing.
+      visibleMs: 0,
+      visibleSince: document.visibilityState === 'hidden' ? null : Date.now(),
+      maxScroll: 0,
+      interacted: false,
+      leftForAnotherPage: false,
+      leftAt: null
+    };
+    lastUrl = page.url;
+    send(API_ENDPOINT, Object.assign(basePayload(), {
+      event_type: 'pageview',
+      event_name: 'page_view',
+      event_category: 'navigation',
+      funnel_stage: 'awareness',
+      extra: { taxonomy: { source: 'auto_pageview' } }
+    }));
+  }
+
+  // The address changed without a page load. The new page is reported once it
+  // has settled: an app often redirects once more, and sets the page's title
+  // only when its data arrives — reported at once, every product opened from
+  // inside the shop was recorded under the title of the page before it.
+  var ROUTE_SETTLE_MS = 350;
+  var ROUTE_SETTLE_MAX_MS = 2000;
+
+  function onRouteChange() {
+    if (!enabled) return;
+    var key = window.location.pathname + window.location.search;
+    if (page && page.key === key && !routeTimer) return;
+    if (page && !page.leftAt) page.leftAt = Date.now();
+    if (routeTimer) clearTimeout(routeTimer);
+    var began = Date.now();
+    var lastTitle = document.title;
+
+    function settle() {
+      routeTimer = null;
+      var settled = window.location.pathname + window.location.search;
+      if (page && page.key === settled) {
+        // Went somewhere and came straight back: still the same page view.
+        page.leftAt = null;
+        return;
+      }
+      if (page && page.path === window.location.pathname) {
+        // Same page, different query: a filter, a sort, a search, the next
+        // page of results. Still one page view of that page — but what was
+        // searched for is worth knowing, so a search is reported as an event
+        // carrying the address it produced.
+        page.leftAt = null;
+        page.url = window.location.href;
+        page.key = settled;
+        if (/[?&](q|query|search|s|keyword|term)=[^&]/.test(window.location.search)) {
+          trackEvent('site_search', { category: 'navigation', source: 'auto_search' });
+        }
+        return;
+      }
+      if (document.title !== lastTitle && Date.now() - began < ROUTE_SETTLE_MAX_MS) {
+        lastTitle = document.title;
+        routeTimer = setTimeout(settle, ROUTE_SETTLE_MS);
+        return;
+      }
+      if (page) {
+        page.leftForAnotherPage = true;
+        reportPage(false);
+      }
+      trackPageview();
+    }
+
+    routeTimer = setTimeout(settle, ROUTE_SETTLE_MS);
+  }
+
+  function wrapHistory(method) {
+    var original = window.history && window.history[method];
+    if (typeof original !== 'function') return;
+    window.history[method] = function() {
+      var result = original.apply(this, arguments);
+      try { onRouteChange(); } catch (e) {}
+      return result;
+    };
+  }
+
+  function trackEvent(name, options) {
+    if (!enabled) return;
+    var settings = options || {};
+    send(API_ENDPOINT, Object.assign(basePayload(), {
+      event_type: 'event',
+      event_name: name,
+      event_category: settings.category || settings.event_category || 'engagement',
+      funnel_stage: settings.funnel_stage || settings.stage || null,
+      conversion_event: settings.conversion_event || null,
+      // An amount is conversion value only on a conversion. The price of
+      // something added to a cart travels with the event as a detail of it.
+      conversion_value: settings.conversion_event ? (settings.value || null) : null,
+      extra: mergeExtra(settings.extra, {
+        label: settings.label || null,
+        value: settings.value || null,
+        source: settings.source || 'manual_event'
+      })
+    }));
+  }
+
+  function markStage(stage, options) {
+    var settings = options || {};
+    trackEvent(settings.event_name || ('stage_' + stage), Object.assign({}, settings, {
+      funnel_stage: stage,
+      category: settings.category || 'conversion'
+    }));
+  }
+
+  // Once. This used to be followed by a second report to /update that marked
+  // the page view as converted as well, and one sale was counted as two.
+  function trackConversion(name, options) {
+    if (!enabled) return;
+    var settings = options || {};
+    send(API_ENDPOINT, Object.assign(basePayload(), {
+      event_type: 'conversion',
+      event_name: settings.event_name || name,
+      event_category: settings.category || 'conversion',
+      funnel_stage: settings.funnel_stage || 'converted',
+      conversion_event: name,
+      conversion_type: name,
+      conversion_value: settings.value || null,
+      is_conversion: true,
+      extra: mergeExtra(settings.extra, {
+        label: settings.label || null,
+        source: settings.source || 'manual_conversion'
+      })
+    }));
+  }
+
+  // What a checkout should send along with an order so the order can be tied
+  // to this visit: POST it as `attribution` on the public orders endpoint.
+  function attribution() {
+    if (!enabled) return null;
+    var current = session(false);
+    return {
+      session_id: current.id,
+      visitor_id: visitor,
+      landing_page: current.landing || null,
+      referrer: current.referrer || null,
+      utm_source: current.utm_source || null,
+      utm_medium: current.utm_medium || null,
+      utm_campaign: current.utm_campaign || null,
+      utm_term: current.utm_term || null,
+      utm_content: current.utm_content || null
+    };
+  }
+
+  function readDatasetPayload(node) {
+    if (!node || !node.dataset) return null;
+    var dataset = node.dataset;
+    var payload = {
+      category: dataset.rxCategory || null,
+      label: dataset.rxLabel || null,
+      value: dataset.rxValue ? Number(dataset.rxValue) : null
+    };
+    if (dataset.rxStage) payload.funnel_stage = dataset.rxStage;
+    if (dataset.rxConversion) payload.conversion_event = dataset.rxConversion;
+    return payload;
+  }
+
+  // Share of the scrollable distance covered. A page that fits the window
+  // has none to cover, and is 0 however long it is looked at.
+  function scrollPercent() {
+    var full = Math.max(document.body ? document.body.scrollHeight : 0, document.documentElement.scrollHeight || 0);
+    var scrollable = full - window.innerHeight;
+    if (!(scrollable > 0)) return 0;
+    return Math.max(0, Math.min(100, Math.round((window.scrollY / scrollable) * 100)));
+  }
+
+  if (enabled) {
+    window.addEventListener('scroll', function() {
+      if (!page) return;
+      var pct = scrollPercent();
+      if (pct > page.maxScroll) page.maxScroll = pct;
+      // A page can scroll itself (an app resetting to the top on navigation,
+      // a browser restoring a position), so a scroll only counts as the
+      // reader's once it has gone a quarter of the way down.
+      if (pct >= 25) page.interacted = true;
+    }, { passive: true });
+
+    // Not a touch or a pointer press: on a phone every scroll begins with one,
+    // so a thumb resting on the screen made a reader of everybody. A key, a
+    // click, or a scroll that got a quarter of the way down.
+    window.addEventListener('keydown', function() { if (page) page.interacted = true; }, { passive: true, capture: true });
+
+    window.addEventListener('click', function(event) {
+      if (page) page.interacted = true;
+      var target = event.target && event.target.closest ? event.target.closest('[data-rx-event], [data-rx-stage], [data-rx-conversion]') : null;
+      if (!target) return;
+      var payload = readDatasetPayload(target) || {};
+      if (target.dataset.rxConversion) {
+        trackConversion(target.dataset.rxConversion, payload);
+        return;
+      }
+      if (target.dataset.rxStage) {
+        markStage(target.dataset.rxStage, Object.assign(payload, { event_name: target.dataset.rxEvent || ('stage_' + target.dataset.rxStage) }));
+        return;
+      }
+      if (target.dataset.rxEvent) {
+        trackEvent(target.dataset.rxEvent, payload);
+      }
+    }, true);
+
+    document.addEventListener('submit', function(event) {
+      var form = event.target;
+      if (!form || !form.dataset) return;
+      var payload = readDatasetPayload(form) || {};
+      if (form.dataset.rxStage) {
+        markStage(form.dataset.rxStage, Object.assign(payload, { event_name: form.dataset.rxEvent || ('stage_' + form.dataset.rxStage), source: 'form_submit' }));
+      }
+      if (form.dataset.rxConversion) {
+        trackConversion(form.dataset.rxConversion, Object.assign(payload, { source: 'form_submit' }));
+      }
+    }, true);
+
+    // Hidden is not gone: a tab switch, or the hand-off to WhatsApp to place
+    // the order. The clock stops and the figures so far are sent, in case the
+    // page never comes back. Only pagehide is an exit.
+    document.addEventListener('visibilitychange', function() {
+      if (!page) return;
+      if (document.visibilityState === 'hidden') {
+        if (page.visibleSince !== null) {
+          page.visibleMs += Date.now() - page.visibleSince;
+          page.visibleSince = null;
+        }
+        reportPage(false);
+      } else if (page.visibleSince === null) {
+        page.visibleSince = Date.now();
+      }
+    });
+    window.addEventListener('pagehide', function() { reportPage(true); });
+
+    wrapHistory('pushState');
+    wrapHistory('replaceState');
+    window.addEventListener('popstate', onRouteChange);
+  }
+
+  window.RegExAnalytics = {
+    version: VERSION,
+    enabled: enabled,
+    trackingId: TRACKING_ID,
+    visitorId: visitor,
+    sessionId: enabled ? session(false).id : null,
+    getSessionId: function() { return enabled ? session(false).id : null; },
+    taxonomy: TAXONOMY,
+    attribution: attribution,
+    trackPageview: trackPageview,
+    trackEvent: trackEvent,
+    markStage: markStage,
+    trackConversion: trackConversion
+  };
+  window.rxTrackConversion = function(type, value) {
+    trackConversion(type, { value: value });
+  };
+
+  if (!enabled) return;
+
+  function start() {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', trackPageview, { once: true });
+    } else {
+      trackPageview();
+    }
+  }
+  // A page the browser loaded ahead of time, in case it is wanted, has not
+  // been visited until somebody actually opens it.
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', start, { once: true });
+  } else {
+    start();
+  }
+})();

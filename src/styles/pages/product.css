@@ -1,0 +1,463 @@
+/*
+ * Product: the trail, the pictures beside the name, price, stock at each pharmacy and Add to cart; what it
+ * is; more from its shelf; and on a phone the buy bar while the page's own Add button is out of view.
+ * Name 40px (32px on a phone), price 30px at 700.
+ */
+
+.product-page {
+  padding-top: 18px;
+}
+
+.product-page .crumbs ol {
+  color: var(--ink-2);
+}
+
+.product-page .crumbs [aria-current] span {
+  color: var(--ink);
+}
+
+.pp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 48px;
+  margin-top: 14px;
+}
+
+.pp-gallery {
+  position: sticky;
+  top: 104px;
+}
+
+.pp-main {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--well);
+}
+
+.pp-main img {
+  width: 100%;
+  height: 100%;
+  padding: 6%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.pp-main.is-pictogram img {
+  padding: 14%;
+}
+
+.pp-main .badge {
+  top: 16px;
+  left: 16px;
+}
+
+.pp-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pp-thumbs button {
+  overflow: hidden;
+  width: 88px;
+  height: 88px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: var(--well);
+  transition: border-color var(--t);
+}
+
+.pp-thumbs button[aria-pressed="true"] {
+  border-color: var(--pine);
+}
+
+.pp-thumbs img {
+  width: 100%;
+  height: 100%;
+  padding: 6%;
+  object-fit: contain;
+}
+
+.pp-info .pc-brand {
+  margin-bottom: 8px;
+}
+
+.pp-name {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  font-variation-settings:
+    "opsz" 96,
+    "SOFT" 30;
+}
+
+.pp-pack {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.pp-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-price b {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pp-price b.sale {
+  color: var(--sale);
+}
+
+.pp-price s {
+  color: var(--ink-3);
+  font-size: 18px;
+}
+
+.pp-each {
+  color: var(--ink-2);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Pack or single pieces: one segmented control, two options at least 56px tall. */
+.unit-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 20px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--well);
+}
+
+.uc-opt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  color: var(--ink-2);
+  text-align: left;
+  transition:
+    background var(--t),
+    color var(--t),
+    box-shadow var(--t);
+}
+
+.uc-opt:hover {
+  color: var(--ink);
+}
+
+.uc-opt.on {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1.5px var(--pine),
+    var(--shadow-1);
+}
+
+.uc-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.uc-price {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.uc-opt.on .uc-price {
+  color: var(--stock);
+}
+
+.pp-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.pp-add {
+  flex: 1 1 240px;
+  min-height: 56px;
+  font-size: 17px;
+}
+
+.pp-add-total {
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-rx {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--mint-2);
+}
+
+.pp-rx-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.pp-rx-h .ico {
+  width: 24px;
+  height: 24px;
+  color: var(--pine);
+}
+
+.pp-rx > p:not(.pp-rx-h) {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.pp-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pp-collect {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.pp-collect .ico {
+  margin-top: 3px;
+  color: var(--pine);
+}
+
+.pp-collect b {
+  color: var(--ink);
+}
+
+.pp-collect .mpesa {
+  vertical-align: 1px;
+}
+
+.pp-collect a,
+.pp-ask a {
+  color: var(--stock);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pp-ask {
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.pp-about {
+  margin-top: var(--sec-gap);
+}
+
+.pp-about-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 20px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #ffffff;
+}
+
+.pp-about-in.has-facts {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+
+.pp-about-in .prose {
+  max-width: 760px;
+}
+
+.pp-facts h3 {
+  font-size: 18px;
+}
+
+.pp-facts ul {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-facts li {
+  display: flex;
+  gap: 10px;
+}
+
+.pp-facts li .ico {
+  margin-top: 4px;
+  color: var(--pine);
+}
+
+.pp-facts dl {
+  margin: 16px 0 0;
+}
+
+.pp-facts dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.pp-facts dt {
+  color: var(--ink-2);
+}
+
+.pp-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* A phone's buy bar, in place of the bottom bar, while the page's own Add button is out of view. */
+.buy-bar {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .pp {
+    gap: 32px;
+  }
+
+  .pp-about-in.has-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .product-page {
+    padding-top: 12px;
+  }
+
+  .pp {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .pp-gallery {
+    position: static;
+  }
+
+  .pp-name {
+    font-size: 32px;
+  }
+
+  .pp-price b {
+    font-size: 26px;
+  }
+
+  .pp-about {
+    margin-top: var(--sec-gap);
+  }
+
+  /* Two or three related products fill the row; one becomes a wide card. */
+  .rail:has(> .pc:nth-child(2):last-child) > .pc {
+    flex: 1 1 0;
+  }
+
+  .rail > .pc:only-child {
+    flex: 1 1 100%;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .rail > .pc:only-child .pc-media {
+    flex: 0 0 42%;
+    padding: 6px;
+  }
+
+  .rail > .pc:only-child .pc-body {
+    align-self: center;
+  }
+
+  .pp-about-in {
+    padding: 20px;
+  }
+
+  .buy-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 -8px 20px -12px rgba(16, 38, 31, 0.3);
+  }
+
+  .buy-bar img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .bb-words {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .bb-words b {
+    overflow: hidden;
+    font-size: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bb-words span {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .buy-bar .btn {
+    min-height: 48px;
+    padding: 0 18px;
+  }
+}

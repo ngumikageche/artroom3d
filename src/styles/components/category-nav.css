@@ -1,0 +1,113 @@
+/* CategoryNav: v2's white bar of shelves under the header. Links at 16px and 48px tall (v2: 14.5px, 38px); it scrolls sideways when the shelves do not fit. Hidden on phones. */
+
+.nav {
+  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 64px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav .wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.allcats {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  margin-right: 12px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: var(--fs-button);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav .l {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: var(--fs-button);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.nav .l:hover,
+.nav .l[aria-current="page"] {
+  background: var(--paper);
+}
+
+.nav .hot {
+  color: var(--sale);
+}
+
+.nav .hot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rx-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  margin-left: auto;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--mint-2);
+  color: var(--pine);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rx-link:hover {
+  background: var(--mint);
+}
+
+@media (max-width: 1359px) {
+  .allcats {
+    margin-right: 4px;
+  }
+
+  .nav .l {
+    padding: 0 9px;
+  }
+
+  .rx-link {
+    padding: 0 14px;
+  }
+}
+
+/* A tablet: four shelves by name; "All categories" has the rest. */
+@media (max-width: 1199px) {
+  .nav a.l:not(.hot):nth-of-type(n + 5) {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .nav {
+    display: none;
+  }
+}
