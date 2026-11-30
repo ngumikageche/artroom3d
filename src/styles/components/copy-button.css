@@ -1,0 +1,29 @@
+/* CopyButton: a small "Copy" beside a till or account number, in v2's look; its tap area reaches 48px around the drawn button. */
+
+.copy {
+  position: relative;
+  flex: none;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.copy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.copy:hover {
+  border-color: var(--pine);
+}
+
+.copy.done {
+  border-color: var(--stock);
+  color: var(--stock);
+}

@@ -1,0 +1,678 @@
+/*
+ * Hero: v2's large slide beside three tiles (two square, one wide). From 1359px down the large slide takes the
+ * full width with the tiles in a row under it; on a phone the four sit in a row that scrolls sideways.
+ * Type a step larger than v2 (headline 56px, line under it 17px); the rows grow when the words need it.
+ */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px 280px;
+  grid-template-rows: minmax(232px, auto) minmax(232px, auto);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--r-lg);
+}
+
+.tile > img.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The large slide. */
+
+.tile-main {
+  --focus-ring: var(--hero-ring);
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto 1fr;
+  padding: 42px 0 0 50px;
+  background: var(--hero-bg);
+}
+
+.live {
+  display: inline-flex;
+  grid-column: 1;
+  align-items: center;
+  justify-self: start;
+  gap: 9px;
+  height: 32px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: var(--live-bg);
+  color: var(--live-ink);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  box-shadow: var(--shadow-1);
+}
+
+.live::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22a35a;
+  box-shadow: 0 0 0 4px rgba(34, 163, 90, 0.18);
+}
+
+.tile-main h1 {
+  grid-column: 1;
+  margin: 20px 0 0;
+  color: var(--hero-ink);
+  font-family: var(--display);
+  font-size: 56px;
+  font-weight: 560;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-variation-settings:
+    "opsz" 144,
+    "SOFT" 30;
+}
+
+.tile-main h1 em {
+  color: var(--hero-em);
+  font-style: italic;
+  font-weight: 480;
+}
+
+.tile-main .sub {
+  grid-column: 1;
+  max-width: 400px;
+  margin: 16px 0 0;
+  color: var(--hero-sub);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.sub-short,
+.tile-main .short {
+  display: none;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1;
+  align-self: start;
+  gap: 10px;
+  margin-top: 26px;
+  padding-bottom: 36px;
+}
+
+.cta .btn {
+  padding: 0 20px;
+}
+
+.cta .btn-pine {
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  box-shadow: var(--cta-shadow);
+}
+
+.cta .btn-pine:hover {
+  background: var(--cta-hover);
+}
+
+/* The arch picture, the till chip and one product to add. */
+
+.art {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: end;
+  justify-self: end;
+  width: 226px;
+  height: 336px;
+  margin-right: 46px;
+}
+
+.arch {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 113px 113px 0 0;
+  background: #e9eceb;
+}
+
+.arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.arch-line {
+  position: absolute;
+  inset: -13px -13px 0 -13px;
+  border: 1.5px solid var(--arch-line);
+  border-bottom: 0;
+  border-radius: 126px 126px 0 0;
+  pointer-events: none;
+}
+
+.float {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+}
+
+.float-prod {
+  right: -30px;
+  bottom: 28px;
+  width: 264px;
+  padding: 8px;
+}
+
+.float-prod img {
+  width: 50px;
+  height: 50px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.float-prod p {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.float-prod p a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.float-prod p b {
+  display: block;
+  margin-top: 3px;
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.float-prod .add {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--pine);
+  color: #ffffff;
+}
+
+.float-prod .add::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.float-prod .add .ico {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.2;
+}
+
+.float-pay {
+  top: -20px;
+  right: -38px;
+  padding: 9px 14px 9px 10px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The arrows through the slides, with where the customer is in them. */
+
+.slidectl {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--hero-sub);
+  font: 700 var(--fs-small) var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.slidectl button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--slidectl-bg);
+  color: var(--slidectl-ink);
+  box-shadow: var(--slidectl-shadow);
+}
+
+.slidectl button::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+}
+
+.slidectl .bar {
+  position: relative;
+  overflow: hidden;
+  width: 46px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(127, 140, 133, 0.3);
+}
+
+.slidectl .bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 3px;
+  background: var(--hero-em);
+  transition: width 0.3s;
+}
+
+/* The three tiles. */
+
+.tile-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+  color: var(--ink);
+}
+
+.tile-side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.tile-side .tag {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--sale);
+  font-size: var(--fs-small);
+  font-weight: 800;
+  box-shadow: var(--shadow-1);
+}
+
+.tile-side .tag.quiet {
+  color: var(--pine);
+}
+
+.tile-side h3 {
+  max-width: 220px;
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 580;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings:
+    "opsz" 72,
+    "SOFT" 30;
+}
+
+.tile-side p {
+  max-width: 270px;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tile-side .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  margin-top: auto;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: var(--fs-button);
+  font-weight: 700;
+  box-shadow: var(--shadow-1);
+  transition: gap 0.2s;
+}
+
+.tile-side:hover .go {
+  gap: 10px;
+}
+
+.tile-side .go .ico {
+  width: 18px;
+  height: 18px;
+}
+
+/*
+ * The tiles' pictures are the shop's own, so the colour fading over each covers the words' side fully:
+ * the title and the line read at 7:1 or more whatever the picture behind them.
+ */
+.t-vit {
+  background: #fbaa5e;
+}
+
+.t-vit > img.bg {
+  object-position: 85% 50%;
+}
+
+.t-vit::before {
+  background: linear-gradient(
+    140deg,
+    rgba(251, 170, 94, 0.97) 0%,
+    rgba(251, 170, 94, 0.94) 44%,
+    rgba(251, 170, 94, 0) 74%
+  );
+}
+
+.t-baby {
+  background: #eeebe6;
+}
+
+.t-baby > img.bg {
+  object-position: 10% 50%;
+}
+
+.t-baby::before {
+  background: linear-gradient(
+    170deg,
+    rgba(244, 242, 238, 0.97) 0%,
+    rgba(244, 242, 238, 0.94) 42%,
+    rgba(244, 242, 238, 0) 70%
+  );
+}
+
+.t-skin {
+  grid-column: 2 / span 2;
+  padding: 20px 28px;
+  background: #d3dae0;
+}
+
+/* The wide tile holds a line and a price as well, in v2's 232px: its spaces are a little tighter. */
+.t-skin h3 {
+  max-width: 250px;
+  margin-top: 8px;
+}
+
+.t-skin p {
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.t-skin > img.bg {
+  left: auto;
+  right: 0;
+  width: 64%;
+  object-position: 50% 70%;
+}
+
+.t-skin::before {
+  background: linear-gradient(90deg, #d3dae0 0%, #d3dae0 54%, rgba(211, 218, 224, 0) 72%);
+}
+
+.price-from {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 6px 0 8px;
+  font-size: var(--fs-small);
+  line-height: 1.2;
+}
+
+.price-from b {
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.dots {
+  display: none;
+}
+
+/* Laptop: the large slide takes the full width, the three tiles sit below it. */
+@media (max-width: 1359px) {
+  .hero {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto minmax(232px, auto);
+  }
+
+  .tile-main {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 440px;
+  }
+
+  .tile-main h1 {
+    max-width: 600px;
+    font-size: 60px;
+  }
+
+  .tile-main .sub {
+    max-width: 480px;
+  }
+
+  .art {
+    margin-right: 96px;
+  }
+
+  .t-skin {
+    grid-column: auto;
+  }
+
+  .t-skin > img.bg {
+    width: 100%;
+  }
+
+  .t-skin::before {
+    background: linear-gradient(180deg, #d3dae0 0%, #d3dae0 46%, rgba(211, 218, 224, 0) 72%);
+  }
+
+  .t-skin p,
+  .t-skin .price-from {
+    display: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .art {
+    margin-right: 48px;
+  }
+}
+
+/* Phone: one row that scrolls sideways, a tile at a time, with dots under it. */
+@media (max-width: 899px) {
+  .hero {
+    display: flex;
+    gap: 10px;
+    margin: 12px -16px 0;
+    padding: 0 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .hero::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero > .tile {
+    flex: 0 0 87%;
+    min-height: 304px;
+    scroll-snap-align: center;
+  }
+
+  .tile-main {
+    grid-template-columns: minmax(0, 1fr) 118px;
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 12px;
+    min-height: 304px;
+    padding: 20px 0 0 20px;
+  }
+
+  .live {
+    display: none;
+  }
+
+  .tile-main h1 {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin-top: 0;
+    padding-right: 18px;
+    font-size: 34px;
+  }
+
+  .tile-main .sub {
+    display: block;
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    margin-top: 12px;
+    padding-right: 4px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .sub-long,
+  .tile-main .long {
+    display: none;
+  }
+
+  .sub-short,
+  .tile-main .short {
+    display: inline;
+  }
+
+  .cta {
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 4;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 14px;
+    padding-bottom: 20px;
+  }
+
+  .cta .btn {
+    min-height: 48px;
+    padding: 0 16px;
+  }
+
+  .art {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    width: 104px;
+    height: 160px;
+    margin-right: 14px;
+  }
+
+  .arch {
+    border-radius: 52px 52px 0 0;
+  }
+
+  .arch-line {
+    inset: -8px -8px 0 -8px;
+    border-radius: 60px 60px 0 0;
+  }
+
+  .float-prod,
+  .float-pay,
+  .slidectl {
+    display: none;
+  }
+
+  .tile-side {
+    padding: 22px;
+  }
+
+  .tile-side h3 {
+    max-width: 240px;
+    font-size: 30px;
+  }
+
+  .t-skin {
+    padding: 22px;
+  }
+
+  .t-skin > img.bg {
+    width: 100%;
+    object-position: 50% 100%;
+  }
+
+  .t-skin::before {
+    background: linear-gradient(180deg, #d3dae0 0%, #d3dae0 52%, rgba(211, 218, 224, 0) 74%);
+  }
+
+  .t-skin p,
+  .t-skin .price-from {
+    display: block;
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 0;
+  }
+
+  .dots button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+  }
+
+  .dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: #b7c1bb;
+    transition:
+      width var(--t) var(--ease),
+      background var(--t);
+  }
+
+  .dots i.on {
+    width: 22px;
+    background: var(--pine);
+  }
+}
+
+@media (max-width: 400px) {
+  .tile-main h1 {
+    font-size: 31px;
+  }
+
+  .hero > .tile {
+    flex-basis: 89%;
+  }
+}

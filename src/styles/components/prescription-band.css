@@ -1,0 +1,346 @@
+/*
+ * PrescriptionBand: v2's green band (charcoal on Anaya) with three steps, the buttons, and a WhatsApp chat drawn
+ * over the pharmacist's picture. Its words read at 7:1 or more on the band: v2's #CFE6DA and #BFDCCD read 6.6 and
+ * 5.9:1 on Tenara's green, and the steps' boxes are a shade darker than the band rather than lighter.
+ */
+
+.rx {
+  --focus-ring: #ffffff;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 56px 56px 56px 60px;
+  border-radius: 28px;
+  background: var(--pine);
+  color: #ffffff;
+}
+
+.rx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(520px 320px at 92% 8%, rgba(255, 255, 255, 0.09), transparent 70%),
+    radial-gradient(420px 260px at 0% 100%, rgba(0, 0, 0, 0.18), transparent 70%);
+}
+
+.rx .eyebrow {
+  color: var(--rx-eyebrow);
+}
+
+.rx .sec-title {
+  color: #ffffff;
+  font-size: 44px;
+}
+
+.rx .lead {
+  max-width: 520px;
+  margin-top: 14px;
+  color: var(--on-dark);
+  font-size: 18px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 30px 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding: 14px 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.steps .n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--pine);
+  font-size: var(--fs-small);
+  font-weight: 800;
+}
+
+.steps b {
+  display: block;
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.steps div > span {
+  display: block;
+  margin-top: 3px;
+  color: var(--on-dark);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.rx-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.rx-cta .call {
+  color: var(--on-dark);
+  font-size: 16px;
+}
+
+.rx-cta .call a {
+  color: #ffffff;
+  font-weight: 700;
+  /* The number sits in a sentence, but it is how a phone calls the pharmacist:
+     a 48px tall tap area that leaves the line where it was. */
+  display: inline-block;
+  padding-block: 13px;
+  margin-block: -13px;
+}
+
+.rx-cta .call a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The drawing: the pharmacist's arch and the chat over it. */
+
+.rx-art {
+  position: relative;
+  align-self: stretch;
+  min-height: 420px;
+}
+
+.rx-arch {
+  position: absolute;
+  right: 0;
+  bottom: -56px;
+  overflow: hidden;
+  width: 272px;
+  height: 420px;
+  border-radius: 136px 136px 0 0;
+  background: #bbbfc8;
+}
+
+.rx-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.chat {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  overflow: hidden;
+  width: 330px;
+  border-radius: 22px;
+  background: #efe7de;
+  color: var(--ink);
+  box-shadow: 0 34px 60px -24px rgba(0, 0, 0, 0.55);
+}
+
+.chat-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  background: var(--pine-2);
+  color: #ffffff;
+}
+
+.chat-top .av {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--pine);
+  font: 700 17px/1 var(--display);
+}
+
+.chat-top b {
+  display: block;
+  font-size: var(--fs-small);
+  line-height: 1.2;
+}
+
+.chat-top small {
+  display: block;
+  color: var(--on-dark-2);
+  font-size: 14px;
+}
+
+.chat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+}
+
+.bub {
+  max-width: 86%;
+  padding: 8px 11px 6px;
+  border-radius: 12px;
+  font-size: var(--fs-small);
+  line-height: 1.42;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+.bub.me {
+  align-self: flex-end;
+  border-top-right-radius: 4px;
+  background: #d9fdd3;
+}
+
+.bub.them {
+  align-self: flex-start;
+  border-top-left-radius: 4px;
+  background: #ffffff;
+}
+
+.bub time {
+  display: block;
+  margin-top: 1px;
+  color: #56635f;
+  font-size: 14px;
+  text-align: right;
+}
+
+.rxdoc {
+  width: 168px;
+  margin-bottom: 6px;
+  padding: 9px 10px;
+  border: 1px solid #e3ddd2;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.rxdoc .h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--pine);
+}
+
+.rxdoc .h .ico {
+  width: 18px;
+  height: 18px;
+}
+
+.rxdoc .h small {
+  color: #8a948f;
+  font: 600 14px var(--sans);
+  letter-spacing: 0.04em;
+}
+
+.rxdoc i {
+  display: block;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: #e4e0d8;
+}
+
+.rxdoc i:nth-child(3) {
+  width: 80%;
+}
+
+.rxdoc i:nth-child(4) {
+  width: 64%;
+}
+
+.rxdoc i:nth-child(5) {
+  width: 72%;
+}
+
+@media (max-width: 1199px) {
+  .rx {
+    grid-template-columns: 1fr;
+  }
+
+  .rx-art {
+    min-height: 0;
+    height: 400px;
+  }
+}
+
+@media (max-width: 899px) {
+  .rx {
+    gap: 8px;
+    padding: 28px 20px 0;
+    border-radius: 22px;
+  }
+
+  .rx .sec-title {
+    font-size: 30px;
+  }
+
+  .rx .lead {
+    font-size: 16px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 22px 0;
+  }
+
+  .steps li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+  }
+
+  .steps b {
+    margin-top: 0;
+  }
+
+  .steps div > span {
+    display: none;
+  }
+
+  .rx-cta .btn {
+    width: 100%;
+  }
+
+  .rx-cta .call {
+    width: 100%;
+    text-align: center;
+  }
+
+  .rx-art {
+    height: 360px;
+    margin: 0 -20px;
+  }
+
+  .rx-arch {
+    right: 8px;
+    bottom: 0;
+    width: 176px;
+    height: 290px;
+    border-radius: 88px 88px 0 0;
+  }
+
+  .chat {
+    top: 16px;
+    left: 16px;
+    width: 272px;
+  }
+}

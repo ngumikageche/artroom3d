@@ -1,0 +1,351 @@
+/*
+ * PageHead and Breadcrumbs: the top of an inner page, a card in the hero's colours (Tenara's soft green,
+ * Anaya's charcoal) with the trail home, small capitals, the page's title (44px, 32px on a phone) and the
+ * line under it. Also the inner pages' shared pieces: the body under the head, the white panel, the
+ * waiting line, and running text (prose).
+ */
+
+.page-head {
+  margin-top: 20px;
+}
+
+.ph-card {
+  --focus-ring: var(--hero-ring);
+  padding: 12px 48px 40px;
+  border-radius: var(--r-lg);
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+}
+
+.ph-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 48px;
+  margin-top: 8px;
+}
+
+.ph-card.has-aside .ph-in {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.ph-words .eyebrow {
+  color: var(--ph-eyebrow);
+}
+
+.page-title {
+  max-width: 820px;
+  color: var(--hero-ink);
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 560;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-variation-settings:
+    "opsz" 144,
+    "SOFT" 30;
+}
+
+.page-lede {
+  max-width: 640px;
+  margin-top: 12px;
+  color: var(--hero-sub);
+  font-size: var(--fs-body);
+}
+
+.ph-aside .search {
+  max-width: none;
+  border-color: transparent;
+  background: #ffffff;
+  box-shadow: var(--shadow-1);
+}
+
+/* The trail back to the home page. */
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--hero-sub);
+  font-size: 16px;
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.crumbs a:hover {
+  text-decoration-color: currentColor;
+}
+
+.crumbs li[aria-current] {
+  flex: 0 1 auto;
+}
+
+.crumbs [aria-current] span {
+  overflow: hidden;
+  max-width: 42ch;
+  color: var(--hero-ink);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crumbs .ico {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+}
+
+/* The body under the head, a white panel, and the line shown while the browser reads what it keeps. */
+
+.page-body {
+  margin-top: 32px;
+}
+
+.panel {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #ffffff;
+}
+
+.panel-h {
+  margin-bottom: 14px;
+  padding: 0;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-variation-settings:
+    "opsz" 72,
+    "SOFT" 30;
+}
+
+.page-wait {
+  padding: 40px 0;
+  color: var(--ink-2);
+}
+
+/* Running text: articles, policies, about. */
+
+.prose {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+
+.prose > * + * {
+  margin-top: 16px;
+}
+
+.prose h2 {
+  margin-top: 28px;
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose a:not(.btn) {
+  color: var(--stock);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-page {
+  max-width: 820px;
+}
+
+@media (max-width: 1199px) {
+  .ph-card.has-aside .ph-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .page-head {
+    margin-top: 12px;
+  }
+
+  .ph-card {
+    padding: 6px 20px 26px;
+    border-radius: 20px;
+  }
+
+  .ph-in {
+    margin-top: 4px;
+  }
+
+  .page-title {
+    font-size: 32px;
+  }
+
+  /* A phone has the search under the header already. */
+  .ph-aside:has(.search) {
+    display: none;
+  }
+
+  .page-lede {
+    font-size: 16px;
+  }
+
+  .crumbs [aria-current] span {
+    max-width: 22ch;
+  }
+
+  .page-body {
+    margin-top: 20px;
+  }
+
+  .panel {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .panel-h {
+    font-size: 23px;
+  }
+
+  .prose h2 {
+    font-size: 24px;
+  }
+}
+
+/* On a phone the trail stays on one line; the title below it already names the page. */
+@media (max-width: 899px) {
+  .crumbs ol {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .crumbs li {
+    flex: none;
+  }
+
+  .crumbs li[aria-current] {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .crumbs [aria-current] span {
+    min-width: 0;
+    max-width: none;
+  }
+
+  .product-page .crumbs li[aria-current] {
+    display: none;
+  }
+}
+
+/* A policy (Policy.jsx): its date beside the lede, "On this page", headings with room to jump to, lists. */
+
+/* Kept together on one line where it fits, moved down whole where it does not,
+   and wrapped only on a screen narrower than the date itself: "Effective
+   date: 14 November 2026." ran off a phone's screen as one unbroken line. */
+/* The lede's own colour: --ink-3 is a light page's grey and read at under
+   2:1 on the dark head. */
+.policy-updated {
+  color: inherit;
+  display: inline-block;
+}
+
+.policy-doc h2 {
+  scroll-margin-top: 24px;
+}
+
+.policy-doc ul {
+  margin-left: 0;
+  padding-left: 1.3em;
+  list-style: disc;
+}
+
+.policy-doc li + li {
+  margin-top: 6px;
+}
+
+.policy-doc li::marker {
+  color: var(--pine);
+}
+
+.policy-contents {
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--well);
+}
+
+.prose .policy-contents h2 {
+  margin: 0 0 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.policy-contents ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 24px;
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.policy-doc .policy-contents li + li {
+  margin-top: 0;
+}
+
+.policy-contents li::marker {
+  color: var(--ink-3);
+  font-weight: 700;
+}
+
+.prose .policy-contents a:not(.btn) {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.prose .policy-contents a:not(.btn):hover {
+  color: var(--pine);
+  text-decoration: underline;
+}
+
+.policy-more {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+@media (max-width: 899px) {
+  .policy-contents ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

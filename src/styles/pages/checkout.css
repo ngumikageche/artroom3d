@@ -1,0 +1,155 @@
+/*
+ * Checkout, as board v2 draws it: "Where will you collect?", who is collecting and how to pay, each in its
+ * own panel, then "To pay" with the button; the order beside it (one column below 1200px). The payment
+ * choices are radios drawn as board v2's options.
+ */
+
+.co-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.co-step {
+  min-width: 0;
+  margin: 0;
+}
+
+.co-step legend.panel-h {
+  float: left;
+  width: 100%;
+}
+
+.co-step legend.panel-h + * {
+  clear: both;
+}
+
+.co-hint {
+  clear: both;
+  margin-bottom: 16px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.co-pay {
+  display: grid;
+  gap: 10px;
+}
+
+.co-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.co-option:hover {
+  border-color: var(--pine);
+}
+
+.co-option.on {
+  border-color: var(--pine);
+  background: var(--mint-2);
+}
+
+.co-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.co-option:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring, #1d4ed8);
+  outline-offset: 2px;
+}
+
+.co-option b {
+  display: block;
+  font-size: 17px;
+}
+
+.co-option small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.co-step .form-error {
+  margin-top: 0;
+}
+
+.co-pay-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.co-total {
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.co-total b {
+  display: block;
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.co-go {
+  min-height: 56px;
+  padding: 0 28px;
+  font-size: 17px;
+}
+
+.co-after {
+  flex-basis: 100%;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.co-in .order-summary {
+  position: sticky;
+  top: 104px;
+}
+
+@media (max-width: 1199px) {
+  .co-in .order-summary {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 899px) {
+  .co-go {
+    width: 100%;
+  }
+}
+
+/* Delivery: the area, "Use my location", where the rider brings it, and the fee. */
+.co-deliver {
+  margin-top: 18px;
+}
+
+.co-locate,
+.co-fee {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.co-fee {
+  margin-bottom: 0;
+}
+
+.co-fee.is-out {
+  color: #9b1c16;
+}

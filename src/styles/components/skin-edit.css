@@ -1,0 +1,144 @@
+/* SkinEdit: v2's tall picture with the edit's words beside skin-type links and four products. Title 36px, chips 48px at 16px (v2: 34px, 38px at 14px). */
+
+.edit {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.feature {
+  --focus-ring: #ffffff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 460px;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 28px;
+  border-radius: var(--r-lg);
+  color: #ffffff;
+}
+
+.feature img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(16, 38, 31, 0) 40%, rgba(16, 38, 31, 0.3) 100%);
+}
+
+/* The words sit on their own dark fade, so they read at 7:1 or more whatever the picture behind them. */
+.feature-words {
+  align-self: stretch;
+  margin: 0 -28px -28px;
+  padding: 76px 28px 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 38, 31, 0) 0,
+    rgba(16, 38, 31, 0.88) 64px,
+    rgba(16, 38, 31, 0.92) 100%
+  );
+}
+
+.feature .eyebrow {
+  color: #ffd3c6;
+}
+
+.feature h3 {
+  font-family: var(--display);
+  font-size: 36px;
+  font-weight: 560;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-variation-settings:
+    "opsz" 96,
+    "SOFT" 30;
+}
+
+.feature-words > p:not(.eyebrow) {
+  max-width: 320px;
+  margin: 10px 0 20px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 16px;
+}
+
+.feature:hover .btn-white {
+  box-shadow: var(--shadow-2);
+}
+
+.edit-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.concerns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 1199px) {
+  .edit {
+    grid-template-columns: 1fr;
+  }
+
+  .feature {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 899px) {
+  .edit {
+    gap: 16px;
+  }
+
+  .feature {
+    min-height: 340px;
+    padding: 20px;
+  }
+
+  .feature-words {
+    margin: 0 -20px -20px;
+    padding: 64px 20px 20px;
+  }
+
+  .feature h3 {
+    font-size: 28px;
+  }
+
+  .feature-words > p:not(.eyebrow) {
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+
+  .concerns {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .concerns::-webkit-scrollbar {
+    display: none;
+  }
+
+  .concerns .chip {
+    flex: none;
+    padding: 0 16px;
+  }
+}

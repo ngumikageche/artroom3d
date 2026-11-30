@@ -1,0 +1,402 @@
+/*
+ * ProductCard, ProductGrid and ProductTabs: v2's product card (square picture, round add button, brand, name,
+ * price, stock line), the six- and four-across grids, the sideways rail on a phone, and the list tabs.
+ * Larger than v2: names 16.5px at 600, prices 19px at 700, stock lines and labels 14px, small capitals 13px,
+ * and the add button's tap area 52px.
+ */
+
+.grid6,
+.grid5,
+.grid4 {
+  display: grid;
+  gap: 28px 16px;
+}
+
+.grid6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.grid5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #ffffff;
+  transition:
+    transform var(--t) var(--ease),
+    box-shadow var(--t) var(--ease),
+    border-color var(--t);
+}
+
+.pc-media {
+  position: relative;
+  padding: 8px 8px 0;
+}
+
+/* One soft tile for every picture, so a packshot on white sits on it on purpose. */
+.pc-img {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: calc(var(--r-md) - 6px);
+  background: var(--well);
+}
+
+.pc-img img {
+  width: 100%;
+  height: 100%;
+  padding: 7%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.5s var(--ease);
+}
+
+.pc-img.is-pictogram img {
+  padding: 16%;
+}
+
+@media (hover: hover) and (min-width: 900px) {
+  .pc:hover {
+    transform: translateY(-2px);
+    border-color: transparent;
+    box-shadow: var(--shadow-2);
+  }
+
+  .pc:hover .pc-img img {
+    transform: scale(1.03);
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 800;
+  box-shadow: var(--shadow-1);
+}
+
+.badge .ico {
+  width: 14px;
+  height: 14px;
+}
+
+.b-off {
+  background: var(--sale);
+  color: var(--sale-ink);
+}
+
+.b-new {
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+}
+
+.b-rx {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.b-best .ico {
+  color: var(--gold);
+}
+
+.pc-add {
+  position: absolute;
+  right: 18px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--pine);
+  box-shadow:
+    0 0 0 1px rgba(16, 38, 31, 0.06),
+    0 8px 18px -8px rgba(16, 38, 31, 0.5);
+  transition:
+    background var(--t),
+    color var(--t),
+    transform var(--t) var(--ease),
+    box-shadow var(--t);
+}
+
+/* 48px hit area around the 44px circle. */
+.pc-add::before,
+.pc-rx::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+}
+
+.pc-add:hover {
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  transform: scale(1.06);
+}
+
+.pc-add:active {
+  transform: scale(0.92);
+  box-shadow: 0 2px 6px -2px rgba(16, 38, 31, 0.5);
+}
+
+.pc-add.done {
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  transform: scale(1.06);
+}
+
+.pc-add .ico {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.3;
+}
+
+.pc-rx {
+  position: absolute;
+  right: 18px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  padding: 0 16px 0 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: var(--fs-small);
+  font-weight: 800;
+  box-shadow: 0 8px 18px -8px rgba(16, 38, 31, 0.45);
+}
+
+.pc-rx .ico {
+  width: 18px;
+  height: 18px;
+}
+
+.pc-body {
+  flex: 1;
+  padding: 12px 14px 16px;
+}
+
+.pc-brand {
+  margin: 0 0 5px;
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: var(--fs-caps);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pc-name {
+  font-size: var(--fs-name);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* The whole name is the link: three lines at most, and never under 48px tall. */
+.pc-name a {
+  display: -webkit-box;
+  min-height: var(--tap);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.pc-name a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pc-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  margin: 8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-price b {
+  font-size: var(--fs-price);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pc-price b.sale {
+  color: var(--sale);
+}
+
+.pc-price s {
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+.pc-piece {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.pc-stock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 6px 0 0;
+  color: var(--stock);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pc-stock::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pc-stock.low {
+  color: var(--sale);
+}
+
+.pc-stock.need-rx,
+.pc-stock.one,
+.pc-stock.out {
+  color: var(--ink-2);
+}
+
+.pc-stock.one::before {
+  background: #e0a12b;
+}
+
+.pc-stock.out::before {
+  background: #a9b2ad;
+}
+
+/* ProductTabs: v2's white pill of tabs beside the section's title. */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.tab {
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+@media (max-width: 1359px) {
+  .grid5 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1199px) {
+  .grid6,
+  .grid5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .grid6,
+  .grid5,
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 10px;
+  }
+
+  .rail {
+    display: flex;
+    gap: 10px;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail > .pc {
+    flex: 0 0 min(46%, 220px);
+    scroll-snap-align: start;
+  }
+
+  .pc-media {
+    padding: 6px 6px 0;
+  }
+
+  .pc-add {
+    right: 14px;
+    bottom: 6px;
+  }
+
+  .pc-rx {
+    right: 14px;
+    bottom: 6px;
+  }
+
+  .badge {
+    top: 14px;
+    left: 14px;
+    height: 28px;
+    padding: 0 9px;
+  }
+
+  .pc-body {
+    padding: 10px 10px 14px;
+  }
+
+  .sec-head .tabs {
+    display: none;
+  }
+}

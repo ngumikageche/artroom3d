@@ -1,0 +1,154 @@
+/* PromoPanels: v2's two wide panels, a picture fading into the panel's colour on the right. Titles 34px, lines 16px, buttons 48px (v2: 31px, 14.5px, 42px). */
+
+.promos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.promos.is-single {
+  grid-template-columns: 1fr;
+}
+
+.promo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 240px;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 30px 36px;
+  border-radius: var(--r-lg);
+  color: var(--ink);
+}
+
+.promo > img.bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -2;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.promo .pt {
+  max-width: 300px;
+}
+
+.promo h3 {
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 560;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings:
+    "opsz" 96,
+    "SOFT" 30;
+}
+
+.promo .pt > p:not(.eyebrow) {
+  margin: 10px 0 18px;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.promo .btn {
+  min-height: 48px;
+  padding: 0 20px;
+}
+
+.promo:hover .btn-white {
+  box-shadow: var(--shadow-2);
+}
+
+.promo:hover .btn-pine {
+  background: var(--pine-2);
+}
+
+.p-lav {
+  background: #c0b6db;
+}
+
+.p-lav > img.bg {
+  object-position: 50% 80%;
+}
+
+.p-lav::before {
+  background: linear-gradient(90deg, #c0b6db 0%, #c0b6db 54%, rgba(192, 182, 219, 0) 72%);
+}
+
+.p-lav .eyebrow {
+  color: #2b1f5e;
+}
+
+.promo.p-lav .pt > p:not(.eyebrow) {
+  color: #2b2740;
+}
+
+.p-bp {
+  background: #f4f4f2;
+}
+
+.p-bp > img.bg {
+  object-position: 70% 50%;
+}
+
+.p-bp::before {
+  background: linear-gradient(90deg, #f4f4f2 0%, #f4f4f2 54%, rgba(244, 244, 242, 0) 72%);
+}
+
+@media (max-width: 1199px) {
+  .promos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 899px) {
+  .promos {
+    gap: 10px;
+  }
+
+  .promo {
+    min-height: 196px;
+    padding: 20px;
+  }
+
+  .promo > img.bg {
+    width: 50%;
+  }
+
+  .promo .pt {
+    max-width: 200px;
+  }
+
+  /* A phone: the words take more of the panel, so the colour covers more of the picture. */
+  .p-lav::before {
+    background: linear-gradient(90deg, #c0b6db 0%, #c0b6db 64%, rgba(192, 182, 219, 0) 84%);
+  }
+
+  .p-bp::before {
+    background: linear-gradient(90deg, #f4f4f2 0%, #f4f4f2 64%, rgba(244, 244, 242, 0) 84%);
+  }
+
+  .promo h3 {
+    font-size: 25px;
+  }
+
+  .promo .pt > p:not(.eyebrow) {
+    margin: 6px 0 12px;
+    font-size: 15px;
+  }
+
+  .promo .btn {
+    padding: 0 16px;
+  }
+}

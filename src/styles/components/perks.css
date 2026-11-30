@@ -1,0 +1,115 @@
+/* Perks: v2's white strip of four reasons to order here (two by two on a tablet, pills in a sideways row on a phone). Titles 16px, lines 14px (v2: 14.5 and 13px). */
+
+.perks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #ffffff;
+}
+
+.perk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 18px 20px;
+}
+
+.perk + .perk {
+  border-left: 1px solid var(--line);
+}
+
+.perk .pi {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--mint-2);
+  color: var(--pine);
+}
+
+.perk .pi .ico {
+  width: 22px;
+  height: 22px;
+}
+
+.perk b {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.perk div > span {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+@media (max-width: 1199px) {
+  .perks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .perk:nth-child(3) {
+    border-left: 0;
+  }
+
+  .perk:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 899px) {
+  .perks {
+    display: flex;
+    gap: 8px;
+    margin: 30px -16px 0;
+    padding: 0 16px;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    scrollbar-width: none;
+  }
+
+  .perks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .perk,
+  .perk + .perk,
+  .perk:nth-child(n + 3) {
+    flex: none;
+    gap: 9px;
+    padding: 6px 16px 6px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #ffffff;
+  }
+
+  .perk .pi {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+  }
+
+  .perk .pi .ico {
+    width: 18px;
+    height: 18px;
+  }
+
+  .perk div > span {
+    display: none;
+  }
+
+  .perk b {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}

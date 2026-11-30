@@ -1,0 +1,88 @@
+/* AdviceGrid: v2's three article cards (a sideways row on a phone). Titles 24px, topics 14px capitals, read times 14px (v2: 22px, 12px, 13px). */
+
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.adv {
+  display: block;
+}
+
+.adv .ph {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-lg);
+  background: var(--well);
+}
+
+.adv img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.adv:hover img {
+  transform: scale(1.04);
+}
+
+.adv .tag {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--pine);
+  font-size: var(--fs-caps);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.adv h3 {
+  margin-top: 8px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 560;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  font-variation-settings:
+    "opsz" 48,
+    "SOFT" 30;
+}
+
+.adv:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.adv .meta {
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 899px) {
+  .adv-grid {
+    display: flex;
+    gap: 12px;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .adv-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .adv {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+
+  .adv h3 {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,107 @@
+/* BottomNav and WhatsAppFloat: v2's round WhatsApp button on a laptop, and on a phone the bar along the bottom (Home, Categories, WhatsApp, Cart, Account). Labels 14px (v2: 11px; 13px below 360px); each item is a 70px-tall target. */
+
+.wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--wa);
+  color: #ffffff;
+  box-shadow: 0 14px 30px -10px rgba(37, 211, 102, 0.75);
+  transition: transform var(--t) var(--ease);
+}
+
+.wa-float:hover {
+  transform: scale(1.06);
+}
+
+.wa-float .ico {
+  width: 30px;
+  height: 30px;
+}
+
+.bnav {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .wa-float {
+    display: none;
+  }
+
+  .bnav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: grid;
+    /* Wider columns for the longer words, the same on both sides so WhatsApp stays in the middle: 14px fits from 360px. */
+    grid-template-columns: 1fr 1.2fr 1.2fr 1.2fr 1fr;
+    height: calc(70px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.97);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .bnav > a,
+  .bnav > button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    color: var(--ink-3);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .bnav .ico {
+    width: 24px;
+    height: 24px;
+  }
+
+  .bnav .on {
+    color: var(--pine);
+  }
+
+  .bnav > a:active,
+  .bnav > button:active {
+    background: var(--paper);
+  }
+
+  /* A product page's add bar takes the place of this bar. */
+  body[data-addbar] .bnav {
+    display: none;
+  }
+
+  .bnav .wa-c {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-top: -24px;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    background: var(--wa);
+    color: #ffffff;
+    box-shadow: 0 10px 20px -8px rgba(37, 211, 102, 0.85);
+  }
+
+  .bnav .cart-count {
+    top: 7px;
+    left: calc(50% + 4px);
+  }
+}
+

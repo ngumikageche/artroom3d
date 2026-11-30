@@ -1,0 +1,488 @@
+/*
+ * The service pages: Prescriptions (the form beside "What happens next", drawn like the home page's
+ * prescription band), Track an order, Our pharmacies, About, Contact, Health advice and its articles,
+ * the small print, Account and Not found.
+ */
+
+/* Prescriptions */
+
+.rxp-in,
+.track-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.rx-form {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #ffffff;
+}
+
+.rx-form-h {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+
+.rx-form-for {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.rx-form .form-grid {
+  margin-top: 20px;
+}
+
+.rx-form.is-sent {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.rxp-side {
+  display: grid;
+  gap: 16px;
+}
+
+.rxp-next {
+  --focus-ring: #ffffff;
+  padding: 26px;
+  border-radius: var(--r-lg);
+  background: var(--pine);
+  color: #ffffff;
+}
+
+.rxp-h {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 560;
+}
+
+.rxp-next .steps {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.rxp-next .steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rxp-next .steps b {
+  margin-top: 0;
+}
+
+.rxp-call {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--on-dark);
+}
+
+.rxp-call .ico {
+  margin-top: 3px;
+}
+
+.rxp-call a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hospital-card {
+  display: flex;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #ffffff;
+}
+
+.hc-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--mint-2);
+  color: var(--pine);
+}
+
+.hospital-card h3 {
+  font-size: 18px;
+}
+
+.hospital-card p {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+/* Track an order */
+
+.track-form {
+  display: grid;
+  gap: 16px;
+  justify-items: stretch;
+}
+
+.track-form .btn {
+  justify-self: start;
+}
+
+.track-result {
+  display: grid;
+  gap: 16px;
+}
+
+.track-result .form-error {
+  margin-top: 0;
+}
+
+.track-help p {
+  color: var(--ink-2);
+}
+
+.track-help ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track-help li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.track-in .order-status {
+  grid-column: 1 / -1;
+}
+
+/* Our pharmacies */
+
+.branches-page .visit-grid {
+  align-items: stretch;
+}
+
+/* About and Contact */
+
+.about-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.about-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about-pharmacies {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-pharmacies li {
+  display: grid;
+  gap: 10px;
+}
+
+.about-pharmacies img,
+.cc-top img {
+  width: auto;
+  height: 46px;
+}
+
+.ap-name,
+.cc-name {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+
+.about-in > .more {
+  grid-column: 1 / -1;
+}
+
+.vrow a {
+  color: var(--stock);
+  font-weight: 600;
+}
+
+/* A row's own link (an email address): 48px tall, and a long address breaks rather than widening the page. */
+.vrow > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vrow > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-in {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.cc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.contact-card .vstatus {
+  position: static;
+  height: auto;
+  min-height: 32px;
+  max-width: 100%;
+  padding-block: 4px;
+  white-space: normal;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.cc-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.contact-more {
+  grid-column: 1 / -1;
+}
+
+.contact-more ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-more a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  font-weight: 700;
+}
+
+.contact-more a:hover {
+  border-color: var(--pine);
+}
+
+.contact-more .ico {
+  color: var(--pine);
+}
+
+/* Health advice and an article */
+
+.blog-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adv-h {
+  margin-top: 8px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 560;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+}
+
+.adv:hover .adv-h {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.adv-excerpt {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.article-image {
+  width: 100%;
+  border-radius: 18px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* An article's sections, as RegEx sends them: smaller headings, lists, a quote, a picture, a break. */
+.article-page .prose h3 {
+  margin-top: 24px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.article-page .prose ul,
+.article-page .prose ol {
+  padding-left: 1.4em;
+}
+
+.article-page .prose ul {
+  list-style: disc;
+}
+
+.article-page .prose ol {
+  list-style: decimal;
+}
+
+.article-page .prose li + li {
+  margin-top: 6px;
+}
+
+.article-page .prose blockquote {
+  padding: 14px 18px;
+  border-left: 4px solid var(--pine);
+  border-radius: 0 14px 14px 0;
+  background: var(--mint-2);
+}
+
+.article-page .prose blockquote cite {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-style: normal;
+}
+
+.article-page .prose figure img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.article-page .prose figcaption {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.article-page .prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.article-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+/* The small print */
+
+.keeps {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.keeps div {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.keeps dt code {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.keeps dd {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+}
+
+/* Account and Not found */
+
+.account-card {
+  max-width: 720px;
+}
+
+@media (max-width: 1199px) {
+  .rxp-in,
+  .track-in,
+  .about-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-more ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .rx-form,
+  .rxp-next,
+  .hospital-card {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .rx-form-h {
+    font-size: 24px;
+  }
+
+  .contact-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adv-h {
+    font-size: 20px;
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+/* Signed in: the customer's own orders, across the page above the form. */
+.track-in .account-orders {
+  grid-column: 1 / -1;
+}

@@ -1,0 +1,307 @@
+/* Your account (Account.jsx) and its short forms (AccountForms.jsx). */
+
+.account-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.account-narrow {
+  max-width: 560px;
+}
+
+.account-form,
+.account-fields,
+.account-details,
+.account-side {
+  display: grid;
+  gap: 16px;
+}
+
+.account-side {
+  gap: 24px;
+}
+
+.account-fields .form-error,
+.account-form .form-error,
+.account-details .form-error {
+  margin-top: 0;
+}
+
+.account-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.account-row a,
+.account-switch a,
+.account-terms a {
+  color: var(--pine);
+  font-weight: 700;
+}
+
+.check-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.check-line input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--pine);
+}
+
+.btn-wide {
+  width: 100%;
+  justify-content: center;
+}
+
+.account-switch {
+  margin: 0;
+  text-align: center;
+}
+
+.account-terms {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.form-ok {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1.5px solid rgba(23, 87, 47, 0.3);
+  border-radius: 14px;
+  background: var(--mint-2);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form-ok .ico {
+  margin-top: 3px;
+  color: var(--ok);
+}
+
+.form-ok span {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* "Continue with Google": hidden until Google has drawn it, so a shop
+   without it, or a blocked script, leaves no gap. */
+.google-signin {
+  display: grid;
+  gap: 16px;
+}
+
+.google-signin.is-waiting {
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
+
+.google-button {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.or-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+.or-line::before,
+.or-line::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.account-guest p {
+  color: var(--ink-2);
+}
+
+.account-guest {
+  text-align: left;
+}
+
+.account-guest .es-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Orders */
+
+.order-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-list li {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.order-list li.is-open {
+  border-color: var(--pine);
+}
+
+/* The order, then its status and total, then the arrow; on a phone the
+   status goes under the order and the arrow stays at the right. */
+.order-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 24px;
+  align-items: center;
+  gap: 6px 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.order-row > .ico {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.order-list li.is-open .order-row > .ico {
+  transform: rotate(180deg);
+}
+
+.or-main,
+.or-side {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.or-main .muted {
+  font-size: 15px;
+}
+
+.or-side {
+  justify-items: end;
+  max-width: 260px;
+  text-align: right;
+}
+
+.or-status {
+  overflow-wrap: anywhere;
+  color: var(--pine);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.or-status.is-cancelled {
+  color: var(--sale);
+}
+
+.order-list .order-status {
+  margin: 0 16px 16px;
+}
+
+.account-empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.account-details input[readonly] {
+  background: var(--well);
+  color: var(--ink-2);
+}
+
+/* Checkout's line about the account */
+
+.co-account {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.co-account .ico {
+  flex: none;
+  margin-top: 3px;
+  color: var(--pine);
+}
+
+.co-account a {
+  color: var(--pine);
+  font-weight: 700;
+}
+
+@media (max-width: 1199px) {
+  .account-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .order-row {
+    grid-template-columns: minmax(0, 1fr) 24px;
+  }
+
+  .or-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .or-side {
+    grid-column: 1;
+    grid-row: 2;
+    justify-items: start;
+    max-width: none;
+    text-align: left;
+  }
+
+  .order-row > .ico {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* Cloudflare Turnstile's check (Turnstile.jsx): its own 65px-high frame. */
+.turnstile-box {
+  display: flex;
+  min-height: 65px;
+}
+
+.op-prompt .turnstile-box {
+  margin: 4px 0 12px;
+}

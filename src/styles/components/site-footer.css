@@ -1,0 +1,221 @@
+/*
+ * SiteFooter: v2's dark footer: the logo on its white plate with the line about the shop, the newsletter box,
+ * four columns (shop, help, both pharmacies, both tills) and the legal line. Links 16px, the legal line 14px
+ * (v2: 14.5px and 12.5px); on a phone every link is a 48px row, and the bottom bar's height is kept clear.
+ */
+
+.ftr {
+  --focus-ring: #ffffff;
+  margin-top: calc(var(--sec-gap) + 24px);
+  background: var(--pine-3);
+  color: var(--on-dark);
+}
+
+.ftr-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+  padding: 56px 0 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-plate {
+  display: inline-flex;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.logo-plate .logo-img {
+  height: 46px;
+}
+
+.ftr .tagline {
+  max-width: 440px;
+  margin-top: 16px;
+  color: var(--on-dark-2);
+  font-size: 16px;
+}
+
+.news {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.news-h {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.news > p {
+  margin-top: 2px;
+  color: var(--on-dark-2);
+  font-size: 15px;
+}
+
+.news form {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.news input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 500 16px var(--sans);
+}
+
+.news input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.news button {
+  flex: none;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--pine);
+  font-size: var(--fs-button);
+  font-weight: 800;
+}
+
+.news button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.news-said {
+  margin-top: 14px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.news-said.is-error {
+  color: #ffd9cf;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  padding: 40px 0;
+}
+
+.cols-h {
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-size: var(--fs-caps);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cols nav a,
+.cols .br a {
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0;
+  color: var(--on-dark);
+  font-size: 16px;
+}
+
+.cols a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cols .br,
+.cols .tills p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.cols .br b,
+.cols .tills b {
+  display: block;
+  color: #ffffff;
+}
+
+.cols .br > span,
+.cols .br > a,
+.cols .tills p > span {
+  display: block;
+}
+
+.legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--on-dark-2);
+  font-size: var(--fs-small);
+}
+
+.legal .pay {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 899px) {
+  .ftr {
+    margin-top: 56px;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .ftr-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 36px 0 28px;
+  }
+
+  .logo-plate .logo-img {
+    height: 40px;
+  }
+
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+    padding: 28px 0;
+  }
+
+  /* The pharmacies' details get the full width, so an address such as name@gmail.com fits on one line. */
+  .cols > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  .legal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 20px;
+  }
+}
+
+.ftr .tagline.serving {
+  margin-top: 8px;
+  font-size: 15px;
+}

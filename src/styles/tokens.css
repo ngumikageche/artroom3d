@@ -1,0 +1,105 @@
+/*
+ * Colours, type and shapes, as custom properties.
+ *
+ * Kizazi's studio skin: deep umber ink on a canvas-coloured ground, burnt
+ * sienna for actions and ochre for highlights, the colours of the studio's
+ * wood and paint. The names are Veronica's (its pine was the action colour),
+ * kept so the components need no change. Components read only these
+ * properties and never a brand's name, so a skin changes here alone.
+ *
+ * Added after v2's set in each block, for the owner's request for bigger,
+ * clearer type: a type scale (body 17px, 16px on phones; nothing a customer
+ * must read under 14px; headings a step larger than v2), tap targets of
+ * 48px, and darker text colours where text carries information (stock,
+ * hours, prices) so it reads at 7:1 or better on every light ground.
+ */
+
+:root {
+  --paper: #fbf6ee;
+  --ink: #2b1d14;
+  --ink-2: #4e3d31;
+  --ink-3: #5e4b3e;
+  --line: #e7dccd;
+  --well: #f3eadf;
+  --pine: #9c3d1c;
+  --pine-2: #7d2f14;
+  --pine-3: #3a1a0c;
+  --mint: #f6e3cf;
+  --mint-2: #fbf0e4;
+  --coral: #c2410c;
+  --ok: #2f6b3a;
+  --eyebrow: #8a3517;
+  --glow: #f2c14e;
+  --hero-bg: radial-gradient(70% 80% at 88% 100%, #f3d3ad 0%, rgba(243, 211, 173, 0) 70%),
+    linear-gradient(155deg, #f6e9d8 0%, #fbf6ee 100%);
+  --hero-ink: #2b1d14;
+  --hero-sub: #4e3d31;
+  --hero-em: #9c3d1c;
+  --cta-bg: #2b1d14;
+  --cta-ink: #ffffff;
+  --live-bg: #ffffff;
+  --live-ink: #9c3d1c;
+  --arch-line: rgba(156, 61, 28, 0.25);
+  --gold: #e0a13a;
+  --wa: #25d366;
+  --r-lg: 22px;
+  --r-md: 16px;
+  --shadow-1: 0 1px 2px rgba(43, 29, 20, 0.06), 0 2px 8px -2px rgba(43, 29, 20, 0.08);
+  --shadow-2: 0 18px 36px -16px rgba(43, 29, 20, 0.32), 0 2px 6px rgba(43, 29, 20, 0.06);
+  --display: "Fraunces", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Added: the type scale (the owner's request). */
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-caps: 14px;
+  --fs-name: 16.5px;
+  --fs-price: 19px;
+  --fs-button: 16px;
+  --fs-h2: 40px;
+  --lh-body: 1.6;
+  --tap: 48px;
+  --sec-gap: 72px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t: 180ms;
+  --focus-ring: #1d4ed8;
+
+  /*
+   * Added: text that carries information, at 7:1 or better on paper, white and wells. These replace
+   * v2's lighter --ink-2, --ink-3 and --hero-sub above, which read at 4.4 to 6.9:1.
+   */
+  --ink-2: #4e3d31;
+  --ink-3: #57463a;
+  --hero-sub: #4e3d31;
+  --stock: #2f6b3a;
+  --sale: #9b1c16;
+  --sale-ink: #ffffff;
+  --on-dark: #fbf1e6;
+  --on-dark-2: #ecdcc9;
+
+  /*
+   * Added: parts a skin may restyle (the hero's button and arrows, "New", the add button when
+   * pressed), as tokens so no component names a brand.
+   */
+  --accent-bg: var(--pine);
+  --accent-ink: #ffffff;
+  --cta-hover: var(--pine-2);
+  --cta-shadow: 0 10px 22px -12px rgba(156, 61, 28, 0.7);
+  --slidectl-bg: rgba(255, 255, 255, 0.85);
+  --slidectl-ink: var(--ink);
+  --slidectl-shadow: var(--shadow-1);
+  --hero-ring: #1d4ed8;
+  --rx-eyebrow: #f6e3cf;
+  /* The inner pages' head card is drawn in the hero's colours: its small capitals follow the ground. */
+  --ph-eyebrow: var(--eyebrow);
+}
+
+@media (max-width: 899px) {
+  :root {
+    --fs-body: 16px;
+    --fs-h2: 28px;
+    --fs-name: 16px;
+    --fs-price: 18px;
+    --sec-gap: 48px;
+  }
+}

@@ -1,0 +1,74 @@
+/* UtilityBar: v2's dark top line, the pharmacies' pages on the left and how the shop works on the right. Text at 14px (v2: 12.5px). Hidden on phones. */
+
+.util {
+  --focus-ring: #ffffff;
+  background: var(--pine-3);
+  color: var(--on-dark);
+  font-size: var(--fs-small);
+}
+
+.util .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 44px;
+}
+
+.util nav,
+.util-r {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.util a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.util a:hover {
+  color: #ffffff;
+}
+
+/* v2's thin separators between the items on the right. */
+.util-r > * {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.util-r > * + *::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -11px;
+  width: 1px;
+  height: 16px;
+  margin-top: -8px;
+  background: rgba(207, 230, 218, 0.28);
+}
+
+.util .ico {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 1099px) {
+  .util-towns {
+    display: none !important;
+  }
+
+  .util-towns + *::before {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .util {
+    display: none;
+  }
+}
