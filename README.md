@@ -65,10 +65,12 @@ npm run build   # dist/client for the browser, dist/server for the renderer
    first size.
 2. Load the Colour Journal once: `scripts/seed-colour-journal.mjs` (it lists what
    it would add; `--apply` adds it).
-3. A server: the Docker image (`Dockerfile`) with `PUBLIC_API_BASE_URL`,
-   `PUBLIC_API_KEY`, `PUBLIC_TENANT`, `SITES` and `REGEX_WEBHOOK_SIGNING_SECRET`.
-   Veronica's `deploy.sh` (nginx, certificates) was written for two pharmacies
-   and is not included; Kizazi's own comes with the server.
+3. A server: `./deploy.sh setup` once (it asks for the address, the RegEx
+   API key and tenant, writes `.env`, builds and starts the container on
+   127.0.0.1:4100, writes the nginx site and asks Let's Encrypt for the
+   certificate), then `./deploy.sh upgrade` after every pull. `./deploy.sh nginx`
+   redoes the site and certificate, `version` and `ports` report, `uninstall`
+   removes it. It is Veronica's script with one brand list (`BRAND_KEYS`).
 
 The stand-in pictures in `public/art/` and `scripts/stub-art/` are drawn by
 scripts in this repository; the shop's own works replace them.
